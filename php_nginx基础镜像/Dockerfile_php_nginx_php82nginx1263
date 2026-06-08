@@ -1,5 +1,5 @@
 #nginx
-FROM php:8.2-fpm-alpine as nginx
+FROM php:8.2-fpm-alpine AS nginx
 
 RUN apk add --no-cache build-base wget openssl-dev pcre-dev zlib-dev \
 	&& mkdir /soft \
