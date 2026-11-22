@@ -4,10 +4,10 @@ FROM php:8.2.35-fpm-alpine AS nginx
 RUN apk add --no-cache build-base wget openssl-dev pcre-dev zlib-dev \
 	&& mkdir /soft \
 	&& cd /soft \
-	&& wget https://nginx.org/download/nginx-1.26.3.tar.gz \
-	&& tar -zxvf nginx-1.26.3.tar.gz \
-	&& cd nginx-1.26.3 \
-	&& ./configure --prefix=/usr/local/nginx-1.26.3 --user=www-data --group=www-data --with-http_ssl_module \
+	&& wget https://nginx.org/download/nginx-1.31.9.tar.gz \
+	&& tar -zxvf nginx-1.31.9.tar.gz \
+	&& cd nginx-1.31.9 \
+	&& ./configure --prefix=/usr/local/nginx-1.31.9 --user=www-data --group=www-data --with-http_ssl_module \
 	&& make \
 	&& make install
 
@@ -30,14 +30,14 @@ RUN apk add --no-cache pcre zip libzip-dev libpng-dev libjpeg-turbo-dev freetype
 	&& apk del build_dependency \
     && rm -rf /var/cache/apk/*
 
-COPY --from=nginx /usr/local/nginx-1.26.3 /usr/local/nginx-1.26.3
+COPY --from=nginx /usr/local/nginx-1.31.9 /usr/local/nginx-1.31.9
 COPY --from=composer:2.5.8 /usr/bin/composer /usr/bin/composer
 COPY --from=tz_builder /etc/localtime /etc/localtime
 COPY --from=tz_builder /etc/timezone /etc/timezone
 
 RUN mkdir -p /var/log/nginx /var/log/supervisor \
     && chown -R www-data:www-data /var/log/nginx /var/log/supervisor \
-	&& chown -R www-data:www-data /usr/local/nginx-1.26.3
+	&& chown -R www-data:www-data /usr/local/nginx-1.31.9
 
 #工作目录
 WORKDIR /var/www/html
