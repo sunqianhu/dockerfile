@@ -1,0 +1,1 @@
+docker buildx build --no-cache --platform linux/amd64,linux/arm64 -t sunqianhu/mysql:8.0.46 --push .

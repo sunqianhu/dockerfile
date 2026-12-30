@@ -1,0 +1,1 @@
+docker buildx build --no-cache --platform linux/arm64 -t sunqianhu/mysql_arm64:5.7 --push .

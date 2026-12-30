@@ -1,0 +1,1 @@
+docker build --no-cache --platform linux/amd64 -t sunqianhu/mysql_amd64:5.7.44 --push .
