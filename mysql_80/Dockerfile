@@ -6,9 +6,9 @@ RUN CGO_ENABLED=0 go install github.com/aptible/supercronic@v0.2.52
 FROM mysql:8.0.46
 
 ENV TZ=Asia/Shanghai
-RUN yum --disablerepo='mysql\*' install -y python3-pip gzip tar tzdata findutils \
+RUN microdnf install -y python3-pip gzip tar tzdata findutils \
     && python3 -m pip install --no-cache-dir supervisor==4.2.5 \
-    && yum clean all \
+    && microdnf clean all \
     && ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
     && echo "Asia/Shanghai" > /etc/timezone \
     && mkdir -p /backup /var/log/supervisor
